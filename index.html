@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservas - Restaurante Clásico</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --color-bg: #fafafa;
+            --color-surface: #ffffff;
+            --color-text: #2d3748;
+            --color-text-light: #718096;
+            --color-primary: #2d3748;
+            --color-accent: #4a5568;
+            --color-border: #e2e8f0;
+            --color-success: #48bb78;
+            --color-warning: #ed8936;
+            --color-error: #f56565;
+        }
+        
+        .dark-mode {
+            --color-bg: #0f1419;
+            --color-surface: #1a202c;
+            --color-text: #e2e8f0;
+            --color-text-light: #a0aec0;
+            --color-primary: #e2e8f0;
+            --color-accent: #4a5568;
+            --color-border: #2d3748;
+            --color-success: #68d391;
+            --color-warning: #f6ad55;
+            --color-error: #fc8181;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--color-text);
+            background-color: var(--color-bg);
+            line-height: 1.6;
+            font-weight: 400;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        .navbar {
+            background-color: var(--color-surface);
+            border-bottom: 1px solid var(--color-border);
+            padding: 1rem 0;
+            backdrop-filter: blur(10px);
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+        
+        .navbar-brand {
+            font-weight: 600;
+            color: var(--color-primary) !important;
+            font-size: 1.25rem;
+            letter-spacing: -0.5px;
+        }
+        
+        .nav-link {
+            color: var(--color-text) !important;
+            font-weight: 500;
+            transition: all 0.2s;
+            margin: 0 0.5rem;
+            padding: 0.5rem 1rem !important;
+            border-radius: 6px;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            background-color: var(--color-bg);
+            color: var(--color-primary) !important;
+        }
+        
+        .hero-section {
+            background: var(--color-surface);
+            color: var(--color-text);
+            padding: 6rem 0 4rem;
+            text-align: center;
+            border-bottom: 1px solid var(--color-border);
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+        
+        .hero-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--color-primary);
+            font-weight: 600;
+            letter-spacing: -1px;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.125rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.7;
+            color: var(--color-text-light);
+            font-weight: 400;
+        }
+        
+        .reservation-section {
+            padding: 4rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-weight: 600;
+            color: var(--color-primary);
+            font-size: 1.75rem;
+        }
+        
+        .card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+            transition: all 0.2s;
+        }
+        
+        .card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .form-control, .form-select {
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+            background: var(--color-surface);
+            color: var(--color-text);
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--color-accent);
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+        }
+        
+        .btn {
+            border-radius: 8px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+        
+        .btn-primary {
+            background-color: var(--color-primary);
+            border-color: var(--color-primary);
+            color: var(--color-bg);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--color-accent);
+            border-color: var(--color-accent);
+            transform: translateY(-1px);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border-color: var(--color-border);
+            color: var(--color-text);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--color-bg);
+            border-color: var(--color-accent);
+        }
+        
+        .availability-section {
+            padding: 4rem 0;
+            background: var(--color-surface);
+            border-top: 1px solid var(--color-border);
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+        
+        .availability-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.2s;
+        }
+        
+        .availability-card:hover {
+            border-color: var(--color-accent);
+        }
+        
+        .availability-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .date-display {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+        
+        .availability-status {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .status-available {
+            background-color: rgba(72, 187, 120, 0.1);
+            color: var(--color-success);
+        }
+        
+        .status-limited {
+            background-color: rgba(237, 137, 54, 0.1);
+            color: var(--color-warning);
+        }
+        
+        .status-full {
+            background-color: rgba(245, 101, 101, 0.1);
+            color: var(--color-error);
+        }
+        
+        .time-slots {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .time-slot {
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            background-color: var(--color-bg);
+            border: 1px solid var(--color-border);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        
+        .time-slot:hover {
+            border-color: var(--color-accent);
+            background-color: var(--color-surface);
+        }
+        
+        .time-slot.selected {
+            background-color: var(--color-primary);
+            color: var(--color-bg);
+            border-color: var(--color-primary);
+        }
+        
+        .time-slot.unavailable {
+            background-color: var(--color-bg);
+            color: var(--color-text-light);
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+        
+        .calendar-container {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.5rem;
+        }
+        
+        .calendar-day {
+            text-align: center;
+            padding: 0.75rem 0.5rem;
+            font-weight: 500;
+            color: var(--color-text-light);
+            font-size: 0.875rem;
+        }
+        
+        .calendar-date {
+            text-align: center;
+            padding: 0.75rem 0.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+            border: 1px solid transparent;
+        }
+        
+        .calendar-date:hover {
+            background-color: var(--color-bg);
+        }
+        
+        .calendar-date.selected {
+            background-color: var(--color-primary);
+            color: var(--color-bg);
+        }
+        
+        .calendar-date.unavailable {
+            background-color: var(--color-bg);
+            color: var(--color-text-light);
+            cursor: not-allowed;
+            opacity: 0.4;
+        }
+        
+        .calendar-date.available {
+            background-color: rgba(72, 187, 120, 0.1);
+            color: var(--color-success);
+        }
+        
+        .calendar-date.limited {
+            background-color: rgba(237, 137, 54, 0.1);
+            color: var(--color-warning);
+        }
+        
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1050;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            padding: 1rem;
+        }
+        
+        .modal-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            background: var(--color-surface);
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            transform: translateY(20px);
+            transition: all 0.3s;
+            border: 1px solid var(--color-border);
+        }
+        
+        .modal-overlay.show .modal-content {
+            transform: translateY(0);
+        }
+        
+        .reservation-details {
+            background-color: var(--color-bg);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border: 1px solid var(--color-border);
+        }
+        
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--color-border);
+        }
+        
+        .detail-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .detail-label {
+            font-weight: 500;
+            color: var(--color-text-light);
+        }
+        
+        .detail-value {
+            color: var(--color-text);
+            font-weight: 500;
+        }
+        
+        footer {
+            background-color: var(--color-surface);
+            color: var(--color-text);
+            padding: 3rem 0 1.5rem;
+            border-top: 1px solid var(--color-border);
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+        
+        .social-links a {
+            color: var(--color-text-light);
+            font-size: 1.25rem;
+            margin: 0 0.75rem;
+            transition: all 0.2s;
+            display: inline-block;
+        }
+        
+        .social-links a:hover {
+            color: var(--color-primary);
+            transform: translateY(-2px);
+        }
+        
+        .made-with-love {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.875rem;
+            color: var(--color-text-light);
+        }
+        
+        .icon-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--color-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+        }
+        
+        .icon-circle i {
+            font-size: 1.25rem;
+            color: var(--color-primary);
+        }
+        
+        /* Dark Mode Toggle */
+        .dark-mode-toggle {
+            position: relative;
+            width: 60px;
+            height: 30px;
+            background-color: var(--color-border);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-left: 1rem;
+        }
+        
+        .dark-mode-toggle::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 24px;
+            height: 24px;
+            background-color: var(--color-surface);
+            border-radius: 50%;
+            transition: transform 0.3s;
+        }
+        
+        .dark-mode .dark-mode-toggle {
+            background-color: var(--color-accent);
+        }
+        
+        .dark-mode .dark-mode-toggle::after {
+            transform: translateX(30px);
+        }
+        
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            margin-left: 1rem;
+        }
+        
+        .toggle-label {
+            margin-right: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--color-text);
+        }
+        
+        .dark-mode .toggle-label {
+            color: var(--color-text);
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .reservation-section {
+                padding: 3rem 0;
+            }
+            
+            .calendar-grid {
+                grid-template-columns: repeat(7, 1fr);
+                gap: 0.25rem;
+            }
+            
+            .calendar-date {
+                padding: 0.5rem 0.25rem;
+                font-size: 0.875rem;
+            }
+            
+            .toggle-container {
+                margin-top: 1rem;
+                justify-content: center;
+            }
+        }
+        
+        .text-muted {
+            color: var(--color-text-light) !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-utensils me-2"></i>Restaurante Clásico
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Menú</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="reservas.html">Reservas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contacto">Contacto</a>
+                    </li>
+                </ul>
+                <div class="toggle-container">
+                    <span class="toggle-label"><i class="fas fa-sun"></i></span>
+                    <div class="dark-mode-toggle" id="dark-mode-toggle"></div>
+                    <span class="toggle-label"><i class="fas fa-moon"></i></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="hero-title">Reservas</h1>
+            <p class="hero-subtitle">Garantice su experiencia reservando con anticipación. Consulte disponibilidad y reserve su mesa fácilmente.</p>
+        </div>
+    </section>
+
+    <!-- Reservation Form Section -->
+    <section class="reservation-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card p-4">
+                        <h2 class="section-title">Hacer una Reserva</h2>
+                        <form id="reservation-form">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="name" class="form-label">Nombre completo</label>
+                                    <input type="text" class="form-control" id="name" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="phone" class="form-label">Teléfono</label>
+                                    <input type="tel" class="form-control" id="phone" required>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="email" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="email" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="guests" class="form-label">Número de personas</label>
+                                    <select class="form-select" id="guests" required>
+                                        <option value="" selected disabled>Seleccione...</option>
+                                        <option value="1">1 persona</option>
+                                        <option value="2">2 personas</option>
+                                        <option value="3">3 personas</option>
+                                        <option value="4">4 personas</option>
+                                        <option value="5">5 personas</option>
+                                        <option value="6">6 personas</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="date" class="form-label">Fecha</label>
+                                    <input type="date" class="form-control" id="date" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="time" class="form-label">Hora</label>
+                                    <select class="form-select" id="time" required>
+                                        <option value="" selected disabled>Seleccione...</option>
+                                        <option value="13:00">13:00</option>
+                                        <option value="13:30">13:30</option>
+                                        <option value="14:00">14:00</option>
+                                        <option value="14:30">14:30</option>
+                                        <option value="20:00">20:00</option>
+                                        <option value="20:30">20:30</option>
+                                        <option value="21:00">21:00</option>
+                                        <option value="21:30">21:30</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <label for="special-requests" class="form-label">Solicitudes especiales (opcional)</label>
+                                <textarea class="form-control" id="special-requests" rows="3" placeholder="Alergias, celebraciones, etc."></textarea>
+                            </div>
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary btn-lg">Verificar Disponibilidad</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Availability Section -->
+    <section class="availability-section">
+        <div class="container">
+            <h2 class="section-title">Disponibilidad</h2>
+            
+            <div class="calendar-container">
+                <div class="calendar-header">
+                    <h5 class="mb-0">Septiembre 2025</h5>
+                    <div>
+                        <button class="btn btn-outline btn-sm me-2"><i class="fas fa-chevron-left"></i></button>
+                        <button class="btn btn-outline btn-sm"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+                <div class="calendar-grid">
+                    <div class="calendar-day">Lun</div>
+                    <div class="calendar-day">Mar</div>
+                    <div class="calendar-day">Mié</div>
+                    <div class="calendar-day">Jue</div>
+                    <div class="calendar-day">Vie</div>
+                    <div class="calendar-day">Sáb</div>
+                    <div class="calendar-day">Dom</div>
+                    
+                    <!-- Calendar dates -->
+                    <div class="calendar-date">1</div>
+                    <div class="calendar-date">2</div>
+                    <div class="calendar-date">3</div>
+                    <div class="calendar-date">4</div>
+                    <div class="calendar-date available">5</div>
+                    <div class="calendar-date available">6</div>
+                    <div class="calendar-date limited">7</div>
+                    <div class="calendar-date limited">8</div>
+                    <div class="calendar-date">9</div>
+                    <div class="calendar-date">10</div>
+                    <div class="calendar-date available">11</div>
+                    <div class="calendar-date available">12</div>
+                    <div class="calendar-date limited">13</div>
+                    <div class="calendar-date unavailable">14</div>
+                    <div class="calendar-date unavailable">15</div>
+                    <div class="calendar-date">16</div>
+                    <div class="calendar-date">17</div>
+                    <div class="calendar-date available">18</div>
+                    <div class="calendar-date available">19</div>
+                    <div class="calendar-date limited">20</div>
+                    <div class="calendar-date">21</div>
+                    <div class="calendar-date">22</div>
+                    <div class="calendar-date">23</div>
+                    <div class="calendar-date available">24</div>
+                    <div class="calendar-date available">25</div>
+                    <div class="calendar-date limited">26</div>
+                    <div class="calendar-date">27</div>
+                    <div class="calendar-date">28</div>
+                    <div class="calendar-date">29</div>
+                    <div class="calendar-date available">30</div>
+                    <div class="calendar-date"></div>
+                    <div class="calendar-date"></div>
+                    <div class="calendar-date"></div>
+                    <div class="calendar-date"></div>
+                </div>
+                <div class="mt-3 d-flex justify-content-center flex-wrap">
+                    <div class="me-3 mb-2"><span class="calendar-date available me-2"></span> Disponible</div>
+                    <div class="me-3 mb-2"><span class="calendar-date limited me-2"></span> Pocas mesas</div>
+                    <div class="mb-2"><span class="calendar-date unavailable me-2"></span> No disponible</div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="availability-card">
+                        <div class="availability-header">
+                            <div class="date-display">Hoy, 5 Sept</div>
+                            <span class="availability-status status-available">Disponible</span>
+                        </div>
+                        <p class="text-muted mb-0">Mesas disponibles para hoy</p>
+                        <div class="time-slots">
+                            <div class="time-slot">13:00</div>
+                            <div class="time-slot">13:30</div>
+                            <div class="time-slot">14:00</div>
+                            <div class="time-slot unavailable">14:30</div>
+                            <div class="time-slot">20:00</div>
+                            <div class="time-slot">20:30</div>
+                            <div class="time-slot">21:00</div>
+                            <div class="time-slot">21:30</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="availability-card">
+                        <div class="availability-header">
+                            <div class="date-display">Mañana, 6 Sept</div>
+                            <span class="availability-status status-available">Disponible</span>
+                        </div>
+                        <p class="text-muted mb-0">Buenas disponibilidades</p>
+                        <div class="time-slots">
+                            <div class="time-slot">13:00</div>
+                            <div class="time-slot">13:30</div>
+                            <div class="time-slot">14:00</div>
+                            <div class="time-slot">14:30</div>
+                            <div class="time-slot">20:00</div>
+                            <div class="time-slot">20:30</div>
+                            <div class="time-slot">21:00</div>
+                            <div class="time-slot">21:30</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="availability-card">
+                        <div class="availability-header">
+                            <div class="date-display">Sábado, 13 Sept</div>
+                            <span class="availability-status status-limited">Pocas mesas</span>
+                        </div>
+                        <p class="text-muted mb-0">Solo quedan algunas mesas</p>
+                        <div class="time-slots">
+                            <div class="time-slot unavailable">13:00</div>
+                            <div class="time-slot">13:30</div>
+                            <div class="time-slot unavailable">14:00</div>
+                            <div class="time-slot unavailable">14:30</div>
+                            <div class="time-slot">20:00</div>
+                            <div class="time-slot unavailable">20:30</div>
+                            <div class="time-slot">21:00</div>
+                            <div class="time-slot">21:30</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="availability-card">
+                        <div class="availability-header">
+                            <div class="date-display">Domingo, 14 Sept</div>
+                            <span class="availability-status status-full">Completo</span>
+                        </div>
+                        <p class="text-muted mb-0">No hay disponibilidad</p>
+                        <div class="time-slots">
+                            <div class="time-slot unavailable">13:00</div>
+                            <div class="time-slot unavailable">13:30</div>
+                            <div class="time-slot unavailable">14:00</div>
+                            <div class="time-slot unavailable">14:30</div>
+                            <div class="time-slot unavailable">20:00</div>
+                            <div class="time-slot unavailable">20:30</div>
+                            <div class="time-slot unavailable">21:00</div>
+                            <div class="time-slot unavailable">21:30</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Confirmation Modal -->
+    <div class="modal-overlay" id="confirmation-modal">
+        <div class="modal-content">
+            <div class="text-center mb-4">
+                <div class="icon-circle">
+                    <i class="fas fa-check"></i>
+                </div>
+                <h3 class="mt-2">Reserva Confirmada</h3>
+                <p class="text-muted">Hemos recibido su solicitud de reserva</p>
+            </div>
+            
+            <div class="reservation-details">
+                <div class="detail-item">
+                    <span class="detail-label">Nombre:</span>
+                    <span class="detail-value" id="confirm-name">Juan Pérez</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Fecha:</span>
+                    <span class="detail-value" id="confirm-date">5 de Septiembre, 2025</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Hora:</span>
+                    <span class="detail-value" id="confirm-time">20:00</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Personas:</span>
+                    <span class="detail-value" id="confirm-guests">2</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Teléfono:</span>
+                    <span class="detail-value" id="confirm-phone">+54 911 2345-6789</span>
+                </div>
+            </div>
+            
+            <p class="text-center text-muted mb-4">Hemos enviado un correo de confirmación a <strong id="confirm-email">juan@example.com</strong></p>
+            
+            <div class="d-grid gap-2">
+                <button class="btn btn-primary" id="close-modal">Aceptar</button>
+                <button class="btn btn-outline" id="print-reservation">
+                    <i class="fas fa-print me-2"></i>Imprimir
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5 class="mb-3">Restaurante Clásico</h5>
+                    <p class="text-muted mb-1"><i class="fas fa-map-marker-alt me-2"></i> Calle Elegante, 123, Ciudad</p>
+                    <p class="text-muted mb-1"><i class="fas fa-phone me-2"></i> +54 911 2345-6789</p>
+                    <p class="text-muted mb-0"><i class="fas fa-envelope me-2"></i> info@restauranteclasico.com</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <h5 class="mb-3">Síguenos</h5>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-tripadvisor"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-12 text-center">
+                    <p class="text-muted mb-2">&copy; 2025 Restaurante Clásico. Todos los derechos reservados.</p>
+                    <div class="made-with-love">
+                        <p>Hecho con <i class="fas fa-heart" style="color: #f56565;"></i> por Cufa</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script>
+        // Dark Mode Toggle
+        const darkModeToggle = document.getElementById('dark-mode-toggle');
+        const body = document.body;
+        
+        // Check for saved dark mode preference
+        const isDarkMode = localStorage.getItem('darkMode') === 'true';
+        
+        // Apply dark mode if previously selected
+        if (isDarkMode) {
+            body.classList.add('dark-mode');
+        }
+        
+        // Toggle dark mode
+        darkModeToggle.addEventListener('click', function() {
+            body.classList.toggle('dark-mode');
+            
+            // Save preference to localStorage
+            const isDark = body.classList.contains('dark-mode');
+            localStorage.setItem('darkMode', isDark);
+        });
+        
+        // Form submission
+        document.getElementById('reservation-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+            const guests = document.getElementById('guests').value;
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+            
+            // Format date for display
+            const dateObj = new Date(date);
+            const options = { day: 'numeric', month: 'long', year: 'numeric' };
+            const formattedDate = dateObj.toLocaleDateString('es-ES', options);
+            
+            // Update confirmation modal
+            document.getElementById('confirm-name').textContent = name;
+            document.getElementById('confirm-date').textContent = formattedDate;
+            document.getElementById('confirm-time').textContent = time;
+            document.getElementById('confirm-guests').textContent = guests;
+            document.getElementById('confirm-phone').textContent = phone;
+            document.getElementById('confirm-email').textContent = email;
+            
+            // Show confirmation modal
+            document.getElementById('confirmation-modal').classList.add('show');
+        });
+        
+        // Close modal
+        document.getElementById('close-modal').addEventListener('click', function() {
+            document.getElementById('confirmation-modal').classList.remove('show');
+            document.getElementById('reservation-form').reset();
+        });
+        
+        // Print reservation
+        document.getElementById('print-reservation').addEventListener('click', function() {
+            window.print();
+        });
+        
+        // Time slot selection
+        document.querySelectorAll('.time-slot:not(.unavailable)').forEach(slot => {
+            slot.addEventListener('click', function() {
+                // Remove selected class from all slots in this card
+                const parentCard = this.closest('.availability-card');
+                parentCard.querySelectorAll('.time-slot').forEach(s => {
+                    s.classList.remove('selected');
+                });
+                
+                // Add selected class to clicked slot
+                this.classList.add('selected');
+                
+                // Update form with selected time
+                document.getElementById('time').value = this.textContent;
+            });
+        });
+        
+        // Calendar date selection
+        document.querySelectorAll('.calendar-date:not(.unavailable)').forEach(date => {
+            date.addEventListener('click', function() {
+                // Remove selected class from all dates
+                document.querySelectorAll('.calendar-date').forEach(d => {
+                    d.classList.remove('selected');
+                });
+                
+                // Add selected class to clicked date
+                this.classList.add('selected');
+                
+                // Update form with selected date
+                if(this.textContent.trim() !== '') {
+                    const selectedDate = `2025-09-${this.textContent.padStart(2, '0')}`;
+                    document.getElementById('date').value = selectedDate;
+                }
+            });
+        });
+        
+        // Set minimum date to today
+        const today = new Date();
+        const yyyy = today.getFullYear();
+        const mm = String(today.getMonth() + 1).padStart(2, '0');
+        const dd = String(today.getDate()).padStart(2, '0');
+        const minDate = `${yyyy}-${mm}-${dd}`;
+        document.getElementById('date').min = minDate;
+        
+        // Set default date to today
+        document.getElementById('date').value = minDate;
+    </script>
+</body>
+</html>
